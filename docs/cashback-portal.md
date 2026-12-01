@@ -87,10 +87,13 @@ Render an iframe that fills its container:
 ```html
 <iframe
   id="bring-cashback-portal"
+  title="Cashback deals and merchant search"
   src=""
   style="width: 100%; height: 100%; border: 0;"
 ></iframe>
 ```
+
+Keep the `title` (in your page's language): it is the only thing that tells a screen-reader user what the frame holds.
 
 The `src` is set dynamically from the response of the bootstrap call below.
 
