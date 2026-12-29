@@ -208,6 +208,7 @@ All messages from the portal carry `from: 'bringweb3'`. All messages your page s
 
 | `action`         | Payload                                                  | What it means                                                                                  |
 | ---------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `PORTAL_READY`   | `{}`                                                     | The portal now listens to your messages. If the session changed while it was loading, send `SESSION_UPDATE` with the newest token. Otherwise nothing is required. |
 | `LOGIN`          | `{}`                                                     | The user clicked **Connect**. Trigger your wallet's connect flow.                              |
 | `SIGN_MESSAGE`   | `{ messageToSign, amount, tokenSymbol }`                 | The user wants to claim. Ask the wallet to sign `messageToSign`.                               |
 | `POPUP_CLOSED`   | `{}`                                                     | A modal inside the portal was dismissed. Informational; nothing required.                      |
