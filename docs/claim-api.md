@@ -114,7 +114,7 @@ x-api-key: <partner-api-key>
           "eligibleDate": "2026-05-25T00:00:00.000Z",
           "history": [
             {
-              "date": "2026-04-30",
+              "date": "2026-04-30T21:10:00.000Z",
               "action": "PURCHASE",
               "description": "Purchase at Retailer X for $25.00",
               "correctedParams": []
@@ -155,6 +155,8 @@ Top level:
 `totalPendings[]` item fields - same shape as `eligible[]` except `tokenName` is not included.
 
 `movements.deals[].status` values: `"pending"`, `"completed"`, `"cancelled"`.
+
+`movements.deals[].history[]` lists the steps of the purchase, oldest first. `date` is the exact time of the step in UTC (ISO 8601): convert it to the user's time zone before showing the day. It used to be the day only (`2026-04-30`): if your code shows it as is or expects that length, parse it as a date first.
 
 ### Error responses
 
